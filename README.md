@@ -8,6 +8,10 @@ This terminal assistant helps a developer explore a codebase and edit files. The
 
 A developer asks the assistant to find the configuration loader and update its default timeout. The assistant can search the workspace, read the relevant file, and propose a write. The developer can decline the write and continue the conversation without applying the edit.
 
+## Five workspace tools
+
+The assistant can list directories, search text, inspect metadata, read up to 20 text files per request, and create or update files. Separating metadata from content lets the assistant check file sizes before reading. A write request lists the affected paths for approval.
+
 ## How a turn works
 
 | Stage | Responsibility |
@@ -27,7 +31,7 @@ Requiring approval for every write adds friction to multi-file changes. A future
 
 ## Test coverage
 
-The workspace tests cover attempts to access parent directories and environment files, filtering dependency folders during search, rejecting empty search queries, and reading and writing files in a test workspace.
+All four workspace tests passed locally. They cover attempts to access parent directories and environment files, filtering dependency folders during search, rejecting empty search queries, and reading and writing files in a test workspace.
 
 ---
 
