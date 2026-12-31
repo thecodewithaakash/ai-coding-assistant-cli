@@ -1,6 +1,6 @@
 # AI Coding Assistant CLI
 
-**Developer tools case study · Node.js · LangGraph · LangChain · Zod**
+**Developer tools · Node.js · LangGraph · LangChain · Zod**
 
 This terminal assistant helps a developer explore a codebase and edit files. The central design decision was to separate the model's ability to propose a change from the user's authority to apply it.
 
@@ -33,6 +33,14 @@ Requiring approval for every write adds friction to multi-file changes. A future
 
 All four workspace tests passed locally. They cover attempts to access parent directories and environment files, filtering dependency folders during search, rejecting empty search queries, and reading and writing files in a test workspace.
 
----
+## Run locally
 
-[Portfolio](https://github.com/thecodewithaakash) · Public engineering write-up only. Source code is private.
+1. Install Node.js 20 or newer and run `npm ci`.
+2. Copy `.env.example` to `.env` and supply your NVIDIA API key. Alternatively, set `NVIDIA_API_KEY` in your shell. The interactive setup can save a key in plain text at `~/.beta/settings.json`.
+3. Run `npm start` in the repository or run `node /absolute/path/to/cli.js` from a workspace with the environment variable set.
+
+Try asking “Which file defines the workspace boundaries?” Use `/help` for commands and `/exit` to quit. File contents returned by tools can be sent to the model provider. Use a workspace without sensitive files.
+
+Run `npm test` for the local workspace tests. No model key is required.
+
+[Portfolio](https://github.com/thecodewithaakash)
